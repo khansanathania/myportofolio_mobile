@@ -16,6 +16,7 @@ class MyHomePage extends StatelessWidget {
     ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
     ItemHomepage("Logout", Icons.logout, Colors.red),
     ItemHomepage("Tambah Achievement", Icons.emoji_events, Colors.orange),
+    ItemHomepage("Lihat Achievement", Icons.list_alt, Colors.purple),
   ];
 
   @override
