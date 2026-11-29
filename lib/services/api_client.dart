@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/project.dart';
+import 'package:myportofolio_mobile/models/achievement.dart';
 
 /// Exception thrown when an API request returns a non-2xx status code.
 class ApiException implements Exception {
@@ -80,6 +81,42 @@ class ApiClient {
     );
 
     _ensureSuccess(response);
+  }
+
+  /// GET daftar achievement (publik, tanpa token).
+  Future<List<Achievement>> getAchievements() async {
+    final response = await _client.get(
+      _uri('/api/v1/achievements/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
+    return decoded
+        .map((item) => Achievement.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// POST achievement baru (butuh token).
+  Future<Achievement> createAchievement(
+    Achievement achievement, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/achievements/'),
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(achievement.toJson()),
+    );
+    _ensureSuccess(response);
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    return Achievement.fromJson(decoded);
   }
 
   void _ensureSuccess(http.Response response) {
